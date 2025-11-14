@@ -29,11 +29,12 @@ A comprehensive web-based inventory management system built with Python Flask fo
   - Notes field
 
 ### 🔧 Replacement Parts Management
-- Track all replacement parts and repairs
-- Record service dates and IT personnel
-- Approval workflow tracking
-- Troubleshooting notes
-- **Admin**: Full CRUD access
+- Unified view showing computer inventory with specification tracking
+- **Original Specification** (blue background) - Read-only original specs
+- **Modified Specification** (yellow background) - Click to edit after replacements
+- Track changes to computers after parts replacement or upgrades
+- Click any editable cell to update (changes saved automatically)
+- **Admin**: Full edit access with inline cell editing and delete capability
 - **User**: Read-only access
 
 ### 📊 Dashboard

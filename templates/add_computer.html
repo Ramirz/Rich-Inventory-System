@@ -3,123 +3,35 @@
 {% block title %}Add Computer - IT Inventory System{% endblock %}
 
 {% block content %}
-<div class="form-page">
-    <div class="page-header">
+<div class="form-page compact-form">
+    <div class="page-header compact">
         <h1><i class="fas fa-plus-circle"></i> Add New Computer</h1>
-        <a href="{{ url_for('inventory') }}" class="btn btn-secondary">
-            <i class="fas fa-arrow-left"></i> Back to Inventory
+        <a href="{{ url_for('inventory') }}" class="btn btn-secondary compact">
+            <i class="fas fa-arrow-left"></i> Back
         </a>
     </div>
 
-    <div class="form-container">
-        <form method="POST" class="computer-form" onsubmit="return validateForm()">
-            <div class="form-grid">
-                <div class="form-group">
+    <div class="form-container compact">
+        <form method="POST" class="computer-form landscape" onsubmit="return validateForm()">
+            <div class="form-row-compact">
+                <div class="form-group-inline">
                     <label for="asset_tag">Asset Tag/ID <span class="required">*</span></label>
-                    <input type="text" id="asset_tag" name="asset_tag" required>
-                    <small class="form-text">Unique identifier for the computer</small>
+                    <input type="text" id="asset_tag" name="asset_tag" required placeholder="e.g., PC001">
                 </div>
 
-                <div class="form-group">
-                    <label for="brand">Brand/Manufacturer <span class="required">*</span></label>
-                    <input type="text" id="brand" name="brand" required list="brandList">
-                    <datalist id="brandList">
-                        <option value="Dell">
-                        <option value="HP">
-                        <option value="Lenovo">
-                        <option value="Apple">
-                        <option value="Asus">
-                        <option value="Acer">
-                        <option value="MSI">
-                    </datalist>
-                </div>
-
-                <div class="form-group">
-                    <label for="model">Model <span class="required">*</span></label>
-                    <input type="text" id="model" name="model" required>
-                </div>
-
-                <div class="form-group">
+                <div class="form-group-inline">
                     <label for="serial_number">Serial Number <span class="required">*</span></label>
-                    <input type="text" id="serial_number" name="serial_number" required>
+                    <input type="text" id="serial_number" name="serial_number" required placeholder="e.g., SN123456789">
                 </div>
 
-                <div class="form-group">
-                    <label for="processor">Processor</label>
-                    <input type="text" id="processor" name="processor" list="processorList">
-                    <datalist id="processorList">
-                        <option value="Intel Core i3">
-                        <option value="Intel Core i5">
-                        <option value="Intel Core i7">
-                        <option value="Intel Core i9">
-                        <option value="AMD Ryzen 3">
-                        <option value="AMD Ryzen 5">
-                        <option value="AMD Ryzen 7">
-                        <option value="AMD Ryzen 9">
-                        <option value="Apple M1">
-                        <option value="Apple M2">
-                    </datalist>
-                </div>
-
-                <div class="form-group">
-                    <label for="ram">RAM (GB)</label>
-                    <input type="number" id="ram" name="ram" min="1" list="ramList">
-                    <datalist id="ramList">
-                        <option value="4">
-                        <option value="8">
-                        <option value="16">
-                        <option value="32">
-                        <option value="64">
-                    </datalist>
-                </div>
-
-                <div class="form-group">
-                    <label for="storage">Storage (GB/TB)</label>
-                    <input type="text" id="storage" name="storage" list="storageList">
-                    <datalist id="storageList">
-                        <option value="256 GB SSD">
-                        <option value="512 GB SSD">
-                        <option value="1 TB SSD">
-                        <option value="2 TB SSD">
-                        <option value="1 TB HDD">
-                        <option value="2 TB HDD">
-                    </datalist>
-                </div>
-
-                <div class="form-group">
-                    <label for="os">Operating System</label>
-                    <input type="text" id="os" name="os" list="osList">
-                    <datalist id="osList">
-                        <option value="Windows 11 Pro">
-                        <option value="Windows 11 Home">
-                        <option value="Windows 10 Pro">
-                        <option value="Windows 10 Home">
-                        <option value="macOS Monterey">
-                        <option value="macOS Ventura">
-                        <option value="Ubuntu 22.04">
-                        <option value="Ubuntu 20.04">
-                    </datalist>
-                </div>
-
-                <div class="form-group">
-                    <label for="purchase_date">Purchase Date</label>
-                    <input type="date" id="purchase_date" name="purchase_date">
-                </div>
-
-                <div class="form-group">
-                    <label for="warranty_date">Warranty Expiry Date</label>
-                    <input type="date" id="warranty_date" name="warranty_date">
-                </div>
-
-                <div class="form-group">
+                <div class="form-group-inline">
                     <label for="assigned_to">Assigned To</label>
-                    <input type="text" id="assigned_to" name="assigned_to">
-                    <small class="form-text">Employee name</small>
+                    <input type="text" id="assigned_to" name="assigned_to" placeholder="Employee name">
                 </div>
 
-                <div class="form-group">
+                <div class="form-group-inline">
                     <label for="department">Department</label>
-                    <input type="text" id="department" name="department" list="deptList">
+                    <input type="text" id="department" name="department" list="deptList" placeholder="Department">
                     <datalist id="deptList">
                         <option value="IT">
                         <option value="Finance">
@@ -131,9 +43,9 @@
                     </datalist>
                 </div>
 
-                <div class="form-group">
+                <div class="form-group-inline">
                     <label for="location">Location</label>
-                    <input type="text" id="location" name="location" list="locationList">
+                    <input type="text" id="location" name="location" list="locationList" placeholder="Location">
                     <datalist id="locationList">
                         <option value="Main Office">
                         <option value="Branch Office">
@@ -142,7 +54,7 @@
                     </datalist>
                 </div>
 
-                <div class="form-group">
+                <div class="form-group-inline">
                     <label for="status">Status <span class="required">*</span></label>
                     <select id="status" name="status" required>
                         <option value="Active">Active</option>
@@ -153,16 +65,29 @@
                 </div>
             </div>
 
-            <div class="form-group">
-                <label for="notes">Notes</label>
-                <textarea id="notes" name="notes" rows="4" placeholder="Additional information..."></textarea>
+            <div class="specification-section">
+                <label for="specification">Specification <span class="required">*</span></label>
+                <textarea id="specification" name="specification" rows="10" required placeholder="Enter computer specifications (one per line):
+
+1x Intel Core i5 9400
+1x GIGABYTE B365M DS3H
+2x 2x8gb DDR4 2400Mhz
+1x 120GB SSD SATA
+1x DeepCool 600Watts
+1x Neutron Fit
+1x SECURE AVR
+1x SOCOMEC 650VA UPS
+2x 24&quot; Samsung Monitor
+
+Note: Don't replace original Specs if have replacement just input in REMARK only"></textarea>
+                <small class="form-text">List all computer specifications here. This will be parsed and stored.</small>
             </div>
 
-            <div class="form-actions">
-                <button type="submit" class="btn btn-primary">
+            <div class="form-actions compact">
+                <button type="submit" class="btn btn-primary compact">
                     <i class="fas fa-save"></i> Save Computer
                 </button>
-                <a href="{{ url_for('inventory') }}" class="btn btn-secondary">
+                <a href="{{ url_for('inventory') }}" class="btn btn-secondary compact">
                     <i class="fas fa-times"></i> Cancel
                 </a>
             </div>
@@ -175,12 +100,11 @@
 <script>
 function validateForm() {
     const assetTag = document.getElementById('asset_tag').value.trim();
-    const brand = document.getElementById('brand').value.trim();
-    const model = document.getElementById('model').value.trim();
     const serialNumber = document.getElementById('serial_number').value.trim();
+    const specification = document.getElementById('specification').value.trim();
     
-    if (!assetTag || !brand || !model || !serialNumber) {
-        alert('Please fill in all required fields.');
+    if (!assetTag || !serialNumber || !specification) {
+        alert('Please fill in all required fields (Asset Tag, Serial Number, and Specification).');
         return false;
     }
     

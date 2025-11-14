@@ -3,7 +3,7 @@ IT Computer Inventory Management System
 Flask Application with Role-Based Access Control
 """
 
-from flask import Flask, render_template, request, redirect, url_for, flash, session, send_file
+from flask import Flask, render_template, request, redirect, url_for, flash, session, send_file, jsonify
 from werkzeug.security import generate_password_hash, check_password_hash
 from functools import wraps
 import pandas as pd
@@ -29,10 +29,8 @@ def init_databases():
     # Initialize inventory file
     if not os.path.exists(INVENTORY_FILE):
         df = pd.DataFrame(columns=[
-            'Asset Tag/ID', 'Brand/Manufacturer', 'Model', 'Serial Number',
-            'Processor', 'RAM (GB)', 'Storage (GB/TB)', 'Operating System',
-            'Purchase Date', 'Warranty Expiry Date', 'Assigned To',
-            'Department', 'Location', 'Status', 'Notes'
+            'Asset Tag/ID', 'Serial Number', 'Specification', 'Modified Specification',
+            'Assigned To', 'Department', 'Location', 'Status', 'Notes'
         ])
         df.to_excel(INVENTORY_FILE, index=False)
     
@@ -53,7 +51,7 @@ def init_databases():
     # Initialize replacement parts file
     if not os.path.exists(REPLACEMENT_PARTS_FILE):
         df = pd.DataFrame(columns=[
-            'Date', 'Replacement Parts', 'Date Purchase', 'Approval',
+            'Asset Tag/ID', 'Date', 'Replacement Parts', 'Date Purchase', 'Approval',
             'I.T. Name', 'Remarks', 'Other Concern/Troubleshoot'
         ])
         df.to_excel(REPLACEMENT_PARTS_FILE, index=False)
@@ -336,20 +334,14 @@ def add_computer():
         # Create new computer record
         new_computer = {
             'Asset Tag/ID': asset_tag,
-            'Brand/Manufacturer': request.form.get('brand'),
-            'Model': request.form.get('model'),
             'Serial Number': request.form.get('serial_number'),
-            'Processor': request.form.get('processor'),
-            'RAM (GB)': request.form.get('ram'),
-            'Storage (GB/TB)': request.form.get('storage'),
-            'Operating System': request.form.get('os'),
-            'Purchase Date': request.form.get('purchase_date'),
-            'Warranty Expiry Date': request.form.get('warranty_date'),
+            'Specification': request.form.get('specification'),
+            'Modified Specification': '',
             'Assigned To': request.form.get('assigned_to'),
             'Department': request.form.get('department'),
             'Location': request.form.get('location'),
             'Status': request.form.get('status'),
-            'Notes': request.form.get('notes')
+            'Notes': request.form.get('notes', '')
         }
         
         new_df = pd.DataFrame([new_computer])
@@ -372,15 +364,8 @@ def edit_computer(asset_id):
     if request.method == 'POST':
         # Update computer record
         mask = df['Asset Tag/ID'] == asset_id
-        df.loc[mask, 'Brand/Manufacturer'] = request.form.get('brand')
-        df.loc[mask, 'Model'] = request.form.get('model')
         df.loc[mask, 'Serial Number'] = request.form.get('serial_number')
-        df.loc[mask, 'Processor'] = request.form.get('processor')
-        df.loc[mask, 'RAM (GB)'] = request.form.get('ram')
-        df.loc[mask, 'Storage (GB/TB)'] = request.form.get('storage')
-        df.loc[mask, 'Operating System'] = request.form.get('os')
-        df.loc[mask, 'Purchase Date'] = request.form.get('purchase_date')
-        df.loc[mask, 'Warranty Expiry Date'] = request.form.get('warranty_date')
+        df.loc[mask, 'Specification'] = request.form.get('specification')
         df.loc[mask, 'Assigned To'] = request.form.get('assigned_to')
         df.loc[mask, 'Department'] = request.form.get('department')
         df.loc[mask, 'Location'] = request.form.get('location')
@@ -397,27 +382,49 @@ def edit_computer(asset_id):
     computer = df[df['Asset Tag/ID'] == asset_id].iloc[0].to_dict()
     return render_template('edit_computer.html', computer=computer)
 
-@app.route('/delete-computer/<asset_id>')
+@app.route('/delete-computer/<asset_id>', methods=['GET', 'POST'])
 @admin_required
 def delete_computer(asset_id):
-    """Delete computer from inventory"""
-    df = get_inventory_data()
-    df = df[df['Asset Tag/ID'] != asset_id]
-    
-    if save_inventory_data(df):
-        flash('Computer deleted successfully!', 'success')
-    else:
-        flash('Error deleting computer.', 'danger')
-    
-    return redirect(url_for('inventory'))
+    """Admin can delete computers"""
+    try:
+        df = get_inventory_data()
+        initial_count = len(df)
+        df = df[df['Asset Tag/ID'] != asset_id]
+        
+        if len(df) < initial_count:
+            if save_inventory_data(df):
+                if request.method == 'POST':
+                    return jsonify({'success': True, 'message': 'Computer deleted successfully'})
+                flash('Computer deleted successfully!', 'success')
+            else:
+                if request.method == 'POST':
+                    return jsonify({'success': False, 'message': 'Error saving data'}), 500
+                flash('Error deleting computer.', 'danger')
+        else:
+            if request.method == 'POST':
+                return jsonify({'success': False, 'message': 'Computer not found'}), 404
+            flash('Computer not found.', 'warning')
+        
+        return redirect(url_for('inventory'))
+    except Exception as e:
+        if request.method == 'POST':
+            return jsonify({'success': False, 'message': str(e)}), 500
+        flash(f'Error: {str(e)}', 'danger')
+        return redirect(url_for('inventory'))
 
 @app.route('/replacement-parts')
 @login_required
 def replacement_parts():
-    """View replacement parts records"""
-    df = get_replacement_parts_data()
-    parts = df.to_dict('records')
-    return render_template('replacement_parts.html', parts=parts)
+    """View replacement parts records and computer inventory"""
+    df_parts = get_replacement_parts_data()
+    parts = df_parts.to_dict('records')
+    
+    # Get computer inventory for unified view
+    df_inv = get_inventory_data()
+    inventory = df_inv.to_dict('records')
+    computers = df_inv['Asset Tag/ID'].tolist() if not df_inv.empty else []
+    
+    return render_template('replacement_parts.html', parts=parts, inventory=inventory, computers=computers)
 
 @app.route('/add-replacement-part', methods=['GET', 'POST'])
 @admin_required
@@ -485,6 +492,145 @@ def delete_replacement_part(index):
         flash('Error deleting replacement part.', 'danger')
     
     return redirect(url_for('replacement_parts'))
+
+@app.route('/update-replacement-part-cell', methods=['POST'])
+@admin_required
+def update_replacement_part_cell():
+    """AJAX endpoint to update a single cell in replacement parts"""
+    try:
+        index = int(request.form.get('index'))
+        field = request.form.get('field')
+        value = request.form.get('value')
+        
+        df = get_replacement_parts_data()
+        
+        # Map field names to column names
+        field_mapping = {
+            'asset_id': 'Asset Tag/ID',
+            'date': 'Date',
+            'parts': 'Replacement Parts',
+            'date_purchase': 'Date Purchase',
+            'approval': 'Approval',
+            'it_name': 'I.T. Name',
+            'remarks': 'Remarks',
+            'concern': 'Other Concern/Troubleshoot'
+        }
+        
+        column_name = field_mapping.get(field)
+        if column_name and index < len(df):
+            df.loc[index, column_name] = value
+            
+            if save_replacement_parts_data(df):
+                return jsonify({'success': True, 'message': 'Cell updated successfully'})
+            else:
+                return jsonify({'success': False, 'message': 'Failed to save data'}), 500
+        else:
+            return jsonify({'success': False, 'message': 'Invalid field or index'}), 400
+            
+    except Exception as e:
+        return jsonify({'success': False, 'message': str(e)}), 500
+
+@app.route('/add-replacement-part-ajax', methods=['POST'])
+@admin_required
+def add_replacement_part_ajax():
+    """AJAX endpoint to add a new replacement part row"""
+    try:
+        df = get_replacement_parts_data()
+        
+        new_part = {
+            'Asset Tag/ID': request.form.get('asset_id', ''),
+            'Date': request.form.get('date', ''),
+            'Replacement Parts': request.form.get('parts', ''),
+            'Date Purchase': request.form.get('date_purchase', ''),
+            'Approval': request.form.get('approval', ''),
+            'I.T. Name': request.form.get('it_name', ''),
+            'Remarks': request.form.get('remarks', ''),
+            'Other Concern/Troubleshoot': request.form.get('concern', '')
+        }
+        
+        new_df = pd.DataFrame([new_part])
+        df = pd.concat([df, new_df], ignore_index=True)
+        
+        if save_replacement_parts_data(df):
+            return jsonify({'success': True, 'message': 'Row added successfully'})
+        else:
+            return jsonify({'success': False, 'message': 'Failed to save data'}), 500
+            
+    except Exception as e:
+        return jsonify({'success': False, 'message': str(e)}), 500
+
+@app.route('/update-inventory-spec', methods=['POST'])
+@admin_required
+def update_inventory_spec():
+    """Update computer specification from replacement parts"""
+    try:
+        asset_id = request.form.get('asset_id')
+        specification = request.form.get('specification')
+        
+        df = get_inventory_data()
+        
+        if asset_id and asset_id in df['Asset Tag/ID'].values:
+            mask = df['Asset Tag/ID'] == asset_id
+            current_spec = df.loc[mask, 'Specification'].iloc[0]
+            
+            # Append to notes instead of replacing
+            current_notes = df.loc[mask, 'Notes'].iloc[0]
+            if pd.isna(current_notes) or current_notes == '':
+                current_notes = ''
+            
+            # Add replacement history to notes
+            from datetime import datetime
+            timestamp = datetime.now().strftime('%Y-%m-%d %H:%M')
+            replacement_note = f"\n[{timestamp}] Replacement: {specification}"
+            df.loc[mask, 'Notes'] = current_notes + replacement_note
+            
+            if save_inventory_data(df):
+                return jsonify({'success': True, 'message': 'Specification updated'})
+            else:
+                return jsonify({'success': False, 'message': 'Failed to save'}), 500
+        else:
+            return jsonify({'success': False, 'message': 'Computer not found'}), 404
+            
+    except Exception as e:
+        return jsonify({'success': False, 'message': str(e)}), 500
+
+@app.route('/update-inventory-cell', methods=['POST'])
+@admin_required
+def update_inventory_cell():
+    """AJAX endpoint to update a single cell in computer inventory"""
+    try:
+        asset_id = request.form.get('asset_id')
+        field = request.form.get('field')
+        value = request.form.get('value')
+        
+        df = get_inventory_data()
+        
+        # Map field names to column names
+        field_mapping = {
+            'specification': 'Specification',
+            'modified_spec': 'Modified Specification',
+            'assigned_to': 'Assigned To',
+            'department': 'Department',
+            'location': 'Location',
+            'notes': 'Notes'
+        }
+        
+        column_name = field_mapping.get(field)
+        if column_name and asset_id in df['Asset Tag/ID'].values:
+            mask = df['Asset Tag/ID'] == asset_id
+            df.loc[mask, column_name] = value
+            
+            if save_inventory_data(df):
+                return jsonify({'success': True, 'message': 'Cell updated successfully'})
+            else:
+                return jsonify({'success': False, 'message': 'Failed to save data'}), 500
+        else:
+            return jsonify({'success': False, 'message': 'Invalid field or computer not found'}), 400
+            
+    except Exception as e:
+        return jsonify({'success': False, 'message': str(e)}), 500
+
+
 
 @app.route('/export-inventory')
 @login_required

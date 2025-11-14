@@ -294,6 +294,11 @@ body {
     box-shadow: 0 4px 8px rgba(0,0,0,0.2);
 }
 
+.btn-sm {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.85rem;
+}
+
 .btn-block {
     width: 100%;
     justify-content: center;
@@ -330,6 +335,119 @@ body {
 }
 
 /* ==================== Dashboard ==================== */
+.dashboard-page-compact {
+    max-width: 100%;
+}
+
+.stats-grid-compact {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.stat-card-compact {
+    background: white;
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s;
+}
+
+.stat-card-compact:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+.stat-content {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.stat-icon-small {
+    font-size: 2rem;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+}
+
+.stat-total .stat-icon-small {
+    background: rgba(54, 96, 146, 0.1);
+    color: var(--primary-color);
+}
+
+.stat-active .stat-icon-small {
+    background: rgba(40, 167, 69, 0.1);
+    color: var(--success-color);
+}
+
+.stat-repair .stat-icon-small {
+    background: rgba(255, 193, 7, 0.1);
+    color: var(--warning-color);
+}
+
+.stat-available .stat-icon-small {
+    background: rgba(23, 162, 184, 0.1);
+    color: var(--info-color);
+}
+
+.stat-retired .stat-icon-small {
+    background: rgba(108, 117, 125, 0.1);
+    color: var(--secondary-color);
+}
+
+.stat-text h2 {
+    font-size: 2rem;
+    margin: 0;
+    line-height: 1;
+}
+
+.stat-text span {
+    font-size: 0.85rem;
+    color: var(--gray-text);
+    font-weight: 500;
+}
+
+.quick-actions-dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.action-card-compact {
+    background: white;
+    padding: 1.25rem;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    text-decoration: none;
+    color: var(--dark-text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s;
+}
+
+.action-card-compact:hover {
+    background: var(--primary-color);
+    color: white;
+    transform: translateY(-3px);
+}
+
+.action-card-compact i {
+    font-size: 1.75rem;
+}
+
+.action-card-compact span {
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
 .stats-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -473,13 +591,106 @@ body {
     font-size: 2rem;
 }
 
+/* ==================== Landscape & Compact Layout ==================== */
+body.landscape-mode {
+    max-width: 100vw;
+    overflow-x: auto;
+}
+
+.container.compact {
+    max-width: 100%;
+    padding: 0.5rem 1rem;
+}
+
+.page-header.compact {
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+}
+
+.page-header.compact h1 {
+    font-size: 1.5rem;
+}
+
+/* Compact Form Styles */
+.form-page.compact-form {
+    max-width: 100%;
+}
+
+.form-container.compact {
+    padding: 1rem 1.5rem;
+}
+
+.form-row-compact {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.form-group-inline {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group-inline label {
+    font-weight: 500;
+    margin-bottom: 0.3rem;
+    font-size: 0.9rem;
+    color: var(--dark-text);
+}
+
+.form-group-inline input,
+.form-group-inline select {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    font-size: 0.9rem;
+}
+
+.specification-section {
+    margin-bottom: 1rem;
+}
+
+.specification-section label {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    display: block;
+    color: var(--dark-text);
+}
+
+.specification-section textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid var(--border-color);
+    border-radius: 5px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    resize: vertical;
+}
+
+.specification-section textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.form-actions.compact {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.computer-form.landscape {
+    max-width: 100%;
+}
+
 /* ==================== Tables ==================== */
 .filters-section {
     background: white;
-    padding: 1.5rem;
-    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    border-radius: 5px;
     box-shadow: var(--shadow);
-    margin-bottom: 1.5rem;
+    margin-bottom: 0.75rem;
     display: flex;
     flex-wrap: wrap;
     gap: 1rem;
@@ -537,19 +748,25 @@ body {
     width: 100%;
     border-collapse: collapse;
     overflow-x: auto;
+    font-size: 0.9rem;
 }
 
 .table thead {
     background: var(--primary-color);
     color: white;
+    position: sticky;
+    top: 0;
+    z-index: 10;
 }
 
 .table th {
-    padding: 1rem;
+    padding: 0.5rem 0.75rem;
     text-align: left;
     font-weight: 600;
     cursor: pointer;
     user-select: none;
+    border-right: 1px solid rgba(255,255,255,0.2);
+    white-space: nowrap;
 }
 
 .table th:hover {
@@ -557,13 +774,15 @@ body {
 }
 
 .table th i {
-    font-size: 0.8rem;
+    font-size: 0.7rem;
     margin-left: 0.25rem;
 }
 
 .table td {
-    padding: 1rem;
+    padding: 0.4rem 0.75rem;
     border-bottom: 1px solid var(--border-color);
+    border-right: 1px solid var(--border-color);
+    vertical-align: middle;
 }
 
 .table tbody tr {
@@ -571,12 +790,96 @@ body {
 }
 
 .table tbody tr:hover {
-    background: var(--light-bg);
+    background: #e8f4f8;
+}
+
+.table tbody tr.editing {
+    background: #fff8dc;
 }
 
 .table .actions {
     display: flex;
     gap: 0.5rem;
+    justify-content: center;
+}
+
+/* Spreadsheet-like styles */
+.table.spreadsheet {
+    border: 1px solid var(--border-color);
+}
+
+.table.spreadsheet td {
+    position: relative;
+}
+
+.table.spreadsheet td.editable {
+    cursor: text;
+    min-width: 100px;
+}
+
+.table.spreadsheet td.editable:hover {
+    background: #f0f8ff;
+    outline: 2px solid var(--primary-color);
+}
+
+.table.spreadsheet td.spec-cell {
+    cursor: text;
+    max-width: 500px;
+    min-height: 60px;
+}
+
+.table.spreadsheet td.spec-cell:hover {
+    background: #fff8dc;
+    outline: 2px solid var(--warning-color);
+}
+
+.table.spreadsheet td input,
+.table.spreadsheet td textarea,
+.table.spreadsheet td select {
+    width: 100%;
+    padding: 0.3rem 0.5rem;
+    border: 2px solid var(--primary-color);
+    border-radius: 3px;
+    font-size: 0.9rem;
+    font-family: inherit;
+    background: white;
+}
+
+.table.spreadsheet td textarea {
+    resize: vertical;
+    min-height: 40px;
+}
+
+.table.spreadsheet .cell-actions {
+    display: none;
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    gap: 3px;
+}
+
+.table.spreadsheet td.editing .cell-actions {
+    display: flex;
+}
+
+.table.spreadsheet .cell-btn {
+    padding: 3px 6px;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 0.75rem;
+    transition: all 0.2s;
+}
+
+.table.spreadsheet .cell-btn.save {
+    background: var(--success-color);
+    color: white;
+}
+
+.table.spreadsheet .cell-btn.cancel {
+    background: var(--secondary-color);
+    color: white;
 }
 
 .badge {
@@ -793,6 +1096,34 @@ body {
 }
 
 /* ==================== Responsive Design ==================== */
+/* Row numbers for spreadsheet */
+.table.spreadsheet tbody tr::before {
+    content: attr(data-row-num);
+    position: absolute;
+    left: -30px;
+    width: 25px;
+    text-align: right;
+    color: var(--gray-text);
+    font-size: 0.8rem;
+    padding: 0.4rem 0.3rem;
+}
+
+.table-container.spreadsheet-container {
+    position: relative;
+    margin-left: 30px;
+}
+
+/* Compact button styles */
+.btn.compact {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.85rem;
+}
+
+.btn-icon.compact {
+    padding: 0.3rem;
+    font-size: 0.85rem;
+}
+
 @media (max-width: 768px) {
     .nav-menu {
         display: none;
@@ -853,6 +1184,13 @@ body {
     .btn {
         width: 100%;
         justify-content: center;
+    }
+}
+
+@media print {
+    .table.spreadsheet .cell-actions,
+    .actions {
+        display: none !important;
     }
 }
 

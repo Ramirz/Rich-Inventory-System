@@ -3,121 +3,34 @@
 {% block title %}Edit Computer - IT Inventory System{% endblock %}
 
 {% block content %}
-<div class="form-page">
-    <div class="page-header">
+<div class="form-page compact-form">
+    <div class="page-header compact">
         <h1><i class="fas fa-edit"></i> Edit Computer: {{ computer['Asset Tag/ID'] }}</h1>
-        <a href="{{ url_for('inventory') }}" class="btn btn-secondary">
-            <i class="fas fa-arrow-left"></i> Back to Inventory
+        <a href="{{ url_for('inventory') }}" class="btn btn-secondary compact">
+            <i class="fas fa-arrow-left"></i> Back
         </a>
     </div>
 
-    <div class="form-container">
-        <form method="POST" class="computer-form">
-            <div class="form-grid">
-                <div class="form-group">
+    <div class="form-container compact">
+        <form method="POST" class="computer-form landscape">
+            <div class="form-row-compact">
+                <div class="form-group-inline">
                     <label for="asset_tag">Asset Tag/ID</label>
                     <input type="text" id="asset_tag" name="asset_tag" value="{{ computer['Asset Tag/ID'] }}" disabled>
-                    <small class="form-text">Cannot be changed</small>
+                    <small class="form-text" style="font-size: 0.8rem; color: #6c757d; margin-top: 0.2rem;">Cannot be changed</small>
                 </div>
 
-                <div class="form-group">
-                    <label for="brand">Brand/Manufacturer <span class="required">*</span></label>
-                    <input type="text" id="brand" name="brand" value="{{ computer['Brand/Manufacturer'] }}" required list="brandList">
-                    <datalist id="brandList">
-                        <option value="Dell">
-                        <option value="HP">
-                        <option value="Lenovo">
-                        <option value="Apple">
-                        <option value="Asus">
-                        <option value="Acer">
-                        <option value="MSI">
-                    </datalist>
-                </div>
-
-                <div class="form-group">
-                    <label for="model">Model <span class="required">*</span></label>
-                    <input type="text" id="model" name="model" value="{{ computer['Model'] }}" required>
-                </div>
-
-                <div class="form-group">
+                <div class="form-group-inline">
                     <label for="serial_number">Serial Number <span class="required">*</span></label>
                     <input type="text" id="serial_number" name="serial_number" value="{{ computer['Serial Number'] }}" required>
                 </div>
 
-                <div class="form-group">
-                    <label for="processor">Processor</label>
-                    <input type="text" id="processor" name="processor" value="{{ computer['Processor'] }}" list="processorList">
-                    <datalist id="processorList">
-                        <option value="Intel Core i3">
-                        <option value="Intel Core i5">
-                        <option value="Intel Core i7">
-                        <option value="Intel Core i9">
-                        <option value="AMD Ryzen 3">
-                        <option value="AMD Ryzen 5">
-                        <option value="AMD Ryzen 7">
-                        <option value="AMD Ryzen 9">
-                        <option value="Apple M1">
-                        <option value="Apple M2">
-                    </datalist>
-                </div>
-
-                <div class="form-group">
-                    <label for="ram">RAM (GB)</label>
-                    <input type="number" id="ram" name="ram" value="{{ computer['RAM (GB)'] }}" min="1" list="ramList">
-                    <datalist id="ramList">
-                        <option value="4">
-                        <option value="8">
-                        <option value="16">
-                        <option value="32">
-                        <option value="64">
-                    </datalist>
-                </div>
-
-                <div class="form-group">
-                    <label for="storage">Storage (GB/TB)</label>
-                    <input type="text" id="storage" name="storage" value="{{ computer['Storage (GB/TB)'] }}" list="storageList">
-                    <datalist id="storageList">
-                        <option value="256 GB SSD">
-                        <option value="512 GB SSD">
-                        <option value="1 TB SSD">
-                        <option value="2 TB SSD">
-                        <option value="1 TB HDD">
-                        <option value="2 TB HDD">
-                    </datalist>
-                </div>
-
-                <div class="form-group">
-                    <label for="os">Operating System</label>
-                    <input type="text" id="os" name="os" value="{{ computer['Operating System'] }}" list="osList">
-                    <datalist id="osList">
-                        <option value="Windows 11 Pro">
-                        <option value="Windows 11 Home">
-                        <option value="Windows 10 Pro">
-                        <option value="Windows 10 Home">
-                        <option value="macOS Monterey">
-                        <option value="macOS Ventura">
-                        <option value="Ubuntu 22.04">
-                        <option value="Ubuntu 20.04">
-                    </datalist>
-                </div>
-
-                <div class="form-group">
-                    <label for="purchase_date">Purchase Date</label>
-                    <input type="date" id="purchase_date" name="purchase_date" value="{{ computer['Purchase Date'] }}">
-                </div>
-
-                <div class="form-group">
-                    <label for="warranty_date">Warranty Expiry Date</label>
-                    <input type="date" id="warranty_date" name="warranty_date" value="{{ computer['Warranty Expiry Date'] }}">
-                </div>
-
-                <div class="form-group">
+                <div class="form-group-inline">
                     <label for="assigned_to">Assigned To</label>
                     <input type="text" id="assigned_to" name="assigned_to" value="{{ computer['Assigned To'] }}">
-                    <small class="form-text">Employee name</small>
                 </div>
 
-                <div class="form-group">
+                <div class="form-group-inline">
                     <label for="department">Department</label>
                     <input type="text" id="department" name="department" value="{{ computer['Department'] }}" list="deptList">
                     <datalist id="deptList">
@@ -131,7 +44,7 @@
                     </datalist>
                 </div>
 
-                <div class="form-group">
+                <div class="form-group-inline">
                     <label for="location">Location</label>
                     <input type="text" id="location" name="location" value="{{ computer['Location'] }}" list="locationList">
                     <datalist id="locationList">
@@ -142,7 +55,7 @@
                     </datalist>
                 </div>
 
-                <div class="form-group">
+                <div class="form-group-inline">
                     <label for="status">Status <span class="required">*</span></label>
                     <select id="status" name="status" required>
                         <option value="Active" {% if computer['Status'] == 'Active' %}selected{% endif %}>Active</option>
@@ -153,16 +66,23 @@
                 </div>
             </div>
 
-            <div class="form-group">
-                <label for="notes">Notes</label>
-                <textarea id="notes" name="notes" rows="4">{{ computer['Notes'] }}</textarea>
+            <div class="specification-section">
+                <label for="specification">Specification <span class="required">*</span></label>
+                <textarea id="specification" name="specification" rows="10" required>{{ computer['Specification'] }}</textarea>
+                <small class="form-text">List all computer specifications here.</small>
             </div>
 
-            <div class="form-actions">
-                <button type="submit" class="btn btn-primary">
+            <div class="specification-section">
+                <label for="notes">Notes / Remarks</label>
+                <textarea id="notes" name="notes" rows="4">{{ computer['Notes'] }}</textarea>
+                <small class="form-text">Additional notes or replacement history.</small>
+            </div>
+
+            <div class="form-actions compact">
+                <button type="submit" class="btn btn-primary compact">
                     <i class="fas fa-save"></i> Update Computer
                 </button>
-                <a href="{{ url_for('inventory') }}" class="btn btn-secondary">
+                <a href="{{ url_for('inventory') }}" class="btn btn-secondary compact">
                     <i class="fas fa-times"></i> Cancel
                 </a>
             </div>

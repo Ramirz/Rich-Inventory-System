@@ -4,14 +4,14 @@
 
 {% block content %}
 <div class="inventory-page">
-    <div class="page-header">
+    <div class="page-header compact">
         <h1><i class="fas fa-computer"></i> Computer Inventory</h1>
         {% if session.role == 'admin' %}
         <div class="header-actions">
-            <a href="{{ url_for('add_computer') }}" class="btn btn-primary">
+            <a href="{{ url_for('add_computer') }}" class="btn btn-primary compact">
                 <i class="fas fa-plus"></i> Add Computer
             </a>
-            <a href="{{ url_for('export_inventory') }}" class="btn btn-success">
+            <a href="{{ url_for('export_inventory') }}" class="btn btn-success compact">
                 <i class="fas fa-file-excel"></i> Export
             </a>
         </div>
@@ -58,61 +58,35 @@
             </select>
         </div>
 
-        <button class="btn btn-secondary" onclick="clearFilters()">
+        <button class="btn btn-secondary compact" onclick="clearFilters()">
             <i class="fas fa-redo"></i> Clear
         </button>
     </div>
 
     <div class="table-container">
         {% if computers %}
-        <table class="table" id="inventoryTable">
+        <table class="table spreadsheet" id="inventoryTable">
             <thead>
                 <tr>
-                    <th onclick="sortTable(0)">Asset Tag/ID <i class="fas fa-sort"></i></th>
-                    <th onclick="sortTable(1)">Brand <i class="fas fa-sort"></i></th>
-                    <th onclick="sortTable(2)">Model <i class="fas fa-sort"></i></th>
-                    <th onclick="sortTable(3)">Serial Number <i class="fas fa-sort"></i></th>
-                    <th onclick="sortTable(4)">Processor <i class="fas fa-sort"></i></th>
-                    <th onclick="sortTable(5)">RAM <i class="fas fa-sort"></i></th>
-                    <th onclick="sortTable(6)">Storage <i class="fas fa-sort"></i></th>
-                    <th onclick="sortTable(7)">OS <i class="fas fa-sort"></i></th>
-                    <th onclick="sortTable(8)">Assigned To <i class="fas fa-sort"></i></th>
-                    <th onclick="sortTable(9)">Department <i class="fas fa-sort"></i></th>
-                    <th onclick="sortTable(10)">Location <i class="fas fa-sort"></i></th>
-                    <th onclick="sortTable(11)">Status <i class="fas fa-sort"></i></th>
-                    {% if session.role == 'admin' %}
-                    <th>Actions</th>
-                    {% endif %}
+                    <th onclick="sortTable(0)" style="width: 100px;">Asset Tag/ID <i class="fas fa-sort"></i></th>
+                    <th onclick="sortTable(1)" style="width: 130px;">Serial Number <i class="fas fa-sort"></i></th>
+                    <th onclick="sortTable(2)" style="width: 400px;">Specification <i class="fas fa-sort"></i></th>
+                    <th onclick="sortTable(3)" style="width: 120px;">Assigned To <i class="fas fa-sort"></i></th>
+                    <th onclick="sortTable(4)" style="width: 120px;">Department <i class="fas fa-sort"></i></th>
+                    <th onclick="sortTable(5)" style="width: 100px;">Location <i class="fas fa-sort"></i></th>
+                    <th onclick="sortTable(6)" style="width: 90px;">Status <i class="fas fa-sort"></i></th>
                 </tr>
             </thead>
             <tbody>
                 {% for computer in computers %}
-                <tr>
+                <tr data-row-num="{{ loop.index }}">
                     <td><strong>{{ computer['Asset Tag/ID'] }}</strong></td>
-                    <td>{{ computer['Brand/Manufacturer'] }}</td>
-                    <td>{{ computer['Model'] }}</td>
                     <td>{{ computer['Serial Number'] }}</td>
-                    <td>{{ computer['Processor'] }}</td>
-                    <td>{{ computer['RAM (GB)'] }} GB</td>
-                    <td>{{ computer['Storage (GB/TB)'] }}</td>
-                    <td>{{ computer['Operating System'] }}</td>
+                    <td style="white-space: pre-wrap; font-family: 'Courier New', monospace; font-size: 0.85rem;">{{ computer['Specification'] }}</td>
                     <td>{{ computer['Assigned To'] }}</td>
                     <td>{{ computer['Department'] }}</td>
                     <td>{{ computer['Location'] }}</td>
                     <td><span class="badge badge-{{ computer['Status']|lower|replace(' ', '-') }}">{{ computer['Status'] }}</span></td>
-                    {% if session.role == 'admin' %}
-                    <td class="actions">
-                        <a href="{{ url_for('edit_computer', asset_id=computer['Asset Tag/ID']) }}" class="btn-icon btn-edit" title="Edit">
-                            <i class="fas fa-edit"></i>
-                        </a>
-                        <a href="{{ url_for('delete_computer', asset_id=computer['Asset Tag/ID']) }}" 
-                           class="btn-icon btn-delete" 
-                           title="Delete"
-                           onclick="return confirm('Are you sure you want to delete this computer?')">
-                            <i class="fas fa-trash"></i>
-                        </a>
-                    </td>
-                    {% endif %}
                 </tr>
                 {% endfor %}
             </tbody>
@@ -180,19 +154,19 @@ function filterTable() {
         
         // Status filter
         if (statusValue && showRow) {
-            const status = cells[11].textContent.toLowerCase();
+            const status = cells[6].textContent.toLowerCase();
             if (!status.includes(statusValue)) showRow = false;
         }
         
         // Department filter
         if (departmentValue && showRow) {
-            const department = cells[9].textContent.toLowerCase();
+            const department = cells[4].textContent.toLowerCase();
             if (department !== departmentValue) showRow = false;
         }
         
         // Location filter
         if (locationValue && showRow) {
-            const location = cells[10].textContent.toLowerCase();
+            const location = cells[5].textContent.toLowerCase();
             if (location !== locationValue) showRow = false;
         }
         
