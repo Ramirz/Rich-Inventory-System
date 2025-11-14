@@ -1,0 +1,192 @@
+{% extends "base.html" %}
+
+{% block title %}Add Computer - IT Inventory System{% endblock %}
+
+{% block content %}
+<div class="form-page">
+    <div class="page-header">
+        <h1><i class="fas fa-plus-circle"></i> Add New Computer</h1>
+        <a href="{{ url_for('inventory') }}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Back to Inventory
+        </a>
+    </div>
+
+    <div class="form-container">
+        <form method="POST" class="computer-form" onsubmit="return validateForm()">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="asset_tag">Asset Tag/ID <span class="required">*</span></label>
+                    <input type="text" id="asset_tag" name="asset_tag" required>
+                    <small class="form-text">Unique identifier for the computer</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="brand">Brand/Manufacturer <span class="required">*</span></label>
+                    <input type="text" id="brand" name="brand" required list="brandList">
+                    <datalist id="brandList">
+                        <option value="Dell">
+                        <option value="HP">
+                        <option value="Lenovo">
+                        <option value="Apple">
+                        <option value="Asus">
+                        <option value="Acer">
+                        <option value="MSI">
+                    </datalist>
+                </div>
+
+                <div class="form-group">
+                    <label for="model">Model <span class="required">*</span></label>
+                    <input type="text" id="model" name="model" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="serial_number">Serial Number <span class="required">*</span></label>
+                    <input type="text" id="serial_number" name="serial_number" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="processor">Processor</label>
+                    <input type="text" id="processor" name="processor" list="processorList">
+                    <datalist id="processorList">
+                        <option value="Intel Core i3">
+                        <option value="Intel Core i5">
+                        <option value="Intel Core i7">
+                        <option value="Intel Core i9">
+                        <option value="AMD Ryzen 3">
+                        <option value="AMD Ryzen 5">
+                        <option value="AMD Ryzen 7">
+                        <option value="AMD Ryzen 9">
+                        <option value="Apple M1">
+                        <option value="Apple M2">
+                    </datalist>
+                </div>
+
+                <div class="form-group">
+                    <label for="ram">RAM (GB)</label>
+                    <input type="number" id="ram" name="ram" min="1" list="ramList">
+                    <datalist id="ramList">
+                        <option value="4">
+                        <option value="8">
+                        <option value="16">
+                        <option value="32">
+                        <option value="64">
+                    </datalist>
+                </div>
+
+                <div class="form-group">
+                    <label for="storage">Storage (GB/TB)</label>
+                    <input type="text" id="storage" name="storage" list="storageList">
+                    <datalist id="storageList">
+                        <option value="256 GB SSD">
+                        <option value="512 GB SSD">
+                        <option value="1 TB SSD">
+                        <option value="2 TB SSD">
+                        <option value="1 TB HDD">
+                        <option value="2 TB HDD">
+                    </datalist>
+                </div>
+
+                <div class="form-group">
+                    <label for="os">Operating System</label>
+                    <input type="text" id="os" name="os" list="osList">
+                    <datalist id="osList">
+                        <option value="Windows 11 Pro">
+                        <option value="Windows 11 Home">
+                        <option value="Windows 10 Pro">
+                        <option value="Windows 10 Home">
+                        <option value="macOS Monterey">
+                        <option value="macOS Ventura">
+                        <option value="Ubuntu 22.04">
+                        <option value="Ubuntu 20.04">
+                    </datalist>
+                </div>
+
+                <div class="form-group">
+                    <label for="purchase_date">Purchase Date</label>
+                    <input type="date" id="purchase_date" name="purchase_date">
+                </div>
+
+                <div class="form-group">
+                    <label for="warranty_date">Warranty Expiry Date</label>
+                    <input type="date" id="warranty_date" name="warranty_date">
+                </div>
+
+                <div class="form-group">
+                    <label for="assigned_to">Assigned To</label>
+                    <input type="text" id="assigned_to" name="assigned_to">
+                    <small class="form-text">Employee name</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="department">Department</label>
+                    <input type="text" id="department" name="department" list="deptList">
+                    <datalist id="deptList">
+                        <option value="IT">
+                        <option value="Finance">
+                        <option value="HR">
+                        <option value="Sales">
+                        <option value="Marketing">
+                        <option value="Operations">
+                        <option value="Admin">
+                    </datalist>
+                </div>
+
+                <div class="form-group">
+                    <label for="location">Location</label>
+                    <input type="text" id="location" name="location" list="locationList">
+                    <datalist id="locationList">
+                        <option value="Main Office">
+                        <option value="Branch Office">
+                        <option value="Remote">
+                        <option value="Storage">
+                    </datalist>
+                </div>
+
+                <div class="form-group">
+                    <label for="status">Status <span class="required">*</span></label>
+                    <select id="status" name="status" required>
+                        <option value="Active">Active</option>
+                        <option value="Available">Available</option>
+                        <option value="In Repair">In Repair</option>
+                        <option value="Retired">Retired</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="notes">Notes</label>
+                <textarea id="notes" name="notes" rows="4" placeholder="Additional information..."></textarea>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Save Computer
+                </button>
+                <a href="{{ url_for('inventory') }}" class="btn btn-secondary">
+                    <i class="fas fa-times"></i> Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function validateForm() {
+    const assetTag = document.getElementById('asset_tag').value.trim();
+    const brand = document.getElementById('brand').value.trim();
+    const model = document.getElementById('model').value.trim();
+    const serialNumber = document.getElementById('serial_number').value.trim();
+    
+    if (!assetTag || !brand || !model || !serialNumber) {
+        alert('Please fill in all required fields.');
+        return false;
+    }
+    
+    return true;
+}
+</script>
+{% endblock %}
+
+

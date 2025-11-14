@@ -1,0 +1,164 @@
+╔═══════════════════════════════════════════════════════════════╗
+║   IT COMPUTER INVENTORY MANAGEMENT SYSTEM - QUICK START      ║
+╚═══════════════════════════════════════════════════════════════╝
+
+📋 INSTALLATION STEPS
+────────────────────────────────────────────────────────────────
+
+1. INSTALL PYTHON (if not already installed)
+   - Download Python 3.8 or higher from python.org
+   - During installation, CHECK "Add Python to PATH"
+
+2. OPEN COMMAND PROMPT
+   - Press Windows Key + R
+   - Type: cmd
+   - Press Enter
+
+3. NAVIGATE TO PROJECT FOLDER
+   - Type: cd "C:\Users\IT\Documents\IT Inventory System"
+   - Press Enter
+
+4. INSTALL REQUIRED PACKAGES
+   - Type: pip install -r requirements.txt
+   - Press Enter
+   - Wait for installation to complete
+
+5. START THE APPLICATION
+   Option A: Double-click "start_app.bat"
+   Option B: In command prompt, type: python app.py
+
+6. OPEN YOUR WEB BROWSER
+   - Go to: http://localhost:5000
+
+────────────────────────────────────────────────────────────────
+🔐 DEFAULT LOGIN CREDENTIALS
+────────────────────────────────────────────────────────────────
+
+Username: admin
+Password: admin123
+
+⚠️  IMPORTANT: Change the password after first login!
+
+────────────────────────────────────────────────────────────────
+✨ MAIN FEATURES
+────────────────────────────────────────────────────────────────
+
+FOR ADMINS:
+✓ Add, Edit, Delete computers
+✓ Manage replacement parts
+✓ Create user accounts
+✓ Export data to Excel
+✓ Create system backups
+
+FOR USERS:
+✓ View computer inventory
+✓ View replacement parts
+✓ Search and filter data
+✓ Export reports
+
+────────────────────────────────────────────────────────────────
+📊 NAVIGATION
+────────────────────────────────────────────────────────────────
+
+Dashboard        → Overview and statistics
+Computers        → Computer inventory management
+Replacement Parts → Parts and repairs tracking
+Users            → User account management (Admin only)
+
+────────────────────────────────────────────────────────────────
+🔧 TROUBLESHOOTING
+────────────────────────────────────────────────────────────────
+
+Problem: Application won't start
+Solution: 
+- Check if Python is installed: python --version
+- Reinstall packages: pip install -r requirements.txt
+
+Problem: Can't login
+Solution:
+- Use default credentials: admin / admin123
+- Restart the application
+
+Problem: Port already in use
+Solution:
+- Close other applications using port 5000
+- Or edit app.py and change the port number
+
+Problem: Excel file errors
+Solution:
+- Close any open Excel files
+- Check write permissions in folder
+- Delete .xlsx files and restart (they will be recreated)
+
+────────────────────────────────────────────────────────────────
+📞 COMMON TASKS
+────────────────────────────────────────────────────────────────
+
+ADD A COMPUTER:
+1. Login as admin
+2. Click "Computers" → "Add Computer"
+3. Fill required fields (marked with *)
+4. Click "Save Computer"
+
+CREATE A USER:
+1. Login as admin
+2. Click "Users" → "Create User"
+3. Enter user details
+4. Select role (Admin or User)
+5. Click "Create User"
+
+EXPORT DATA:
+1. Go to "Computers" or "Replacement Parts"
+2. Click "Export" button
+3. Excel file downloads automatically
+
+BACKUP SYSTEM:
+1. Click your name (top right)
+2. Select "Backup Data"
+3. Backup files created with timestamp
+
+────────────────────────────────────────────────────────────────
+💡 BEST PRACTICES
+────────────────────────────────────────────────────────────────
+
+✓ Use consistent Asset Tag naming (e.g., PC-001, PC-002)
+✓ Update warranty dates regularly
+✓ Create backups before bulk changes
+✓ Remove inactive user accounts
+✓ Export data monthly for records
+✓ Keep notes field updated with important info
+
+────────────────────────────────────────────────────────────────
+📁 FILE LOCATIONS
+────────────────────────────────────────────────────────────────
+
+inventory.xlsx          → Computer inventory database
+users.xlsx             → User accounts database
+replacement_parts.xlsx → Replacement parts records
+backup_*.xlsx          → Backup files (timestamped)
+
+────────────────────────────────────────────────────────────────
+🌐 BROWSER SUPPORT
+────────────────────────────────────────────────────────────────
+
+✅ Google Chrome (Recommended)
+✅ Microsoft Edge
+✅ Mozilla Firefox
+✅ Safari
+
+────────────────────────────────────────────────────────────────
+⚙️  SYSTEM REQUIREMENTS
+────────────────────────────────────────────────────────────────
+
+• Python 3.8 or higher
+• 100 MB free disk space
+• Modern web browser
+• Windows, Mac, or Linux operating system
+
+────────────────────────────────────────────────────────────────
+
+For detailed documentation, see README.md
+
+Version 1.0.0 | November 2025
+
+

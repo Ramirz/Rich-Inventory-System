@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Replacement Part - IT Inventory System{% endblock %}
+
+{% block content %}
+<div class="form-page">
+    <div class="page-header">
+        <h1><i class="fas fa-edit"></i> Edit Replacement Part Record</h1>
+        <a href="{{ url_for('replacement_parts') }}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Back to Records
+        </a>
+    </div>
+
+    <div class="form-container">
+        <form method="POST" class="parts-form">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="date">Date <span class="required">*</span></label>
+                    <input type="date" id="date" name="date" required value="{{ part['Date'] }}">
+                    <small class="form-text">Date of service/replacement</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="date_purchase">Date Purchase</label>
+                    <input type="date" id="date_purchase" name="date_purchase" value="{{ part['Date Purchase'] }}">
+                    <small class="form-text">When the parts were purchased</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="approval">Approval</label>
+                    <input type="text" id="approval" name="approval" value="{{ part['Approval'] }}">
+                    <small class="form-text">Approval status or approver name</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="it_name">I.T. Name <span class="required">*</span></label>
+                    <input type="text" id="it_name" name="it_name" required value="{{ part['I.T. Name'] }}">
+                    <small class="form-text">IT personnel who performed the service</small>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="parts">Replacement Parts <span class="required">*</span></label>
+                <textarea id="parts" name="parts" rows="3" required>{{ part['Replacement Parts'] }}</textarea>
+                <small class="form-text">Name/description of the parts replaced</small>
+            </div>
+
+            <div class="form-group">
+                <label for="remarks">Remarks</label>
+                <textarea id="remarks" name="remarks" rows="3">{{ part['Remarks'] }}</textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="concern">Other Concern/Troubleshoot</label>
+                <textarea id="concern" name="concern" rows="3">{{ part['Other Concern/Troubleshoot'] }}</textarea>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Update Record
+                </button>
+                <a href="{{ url_for('replacement_parts') }}" class="btn btn-secondary">
+                    <i class="fas fa-times"></i> Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+

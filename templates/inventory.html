@@ -1,0 +1,237 @@
+{% extends "base.html" %}
+
+{% block title %}Computer Inventory - IT Inventory System{% endblock %}
+
+{% block content %}
+<div class="inventory-page">
+    <div class="page-header">
+        <h1><i class="fas fa-computer"></i> Computer Inventory</h1>
+        {% if session.role == 'admin' %}
+        <div class="header-actions">
+            <a href="{{ url_for('add_computer') }}" class="btn btn-primary">
+                <i class="fas fa-plus"></i> Add Computer
+            </a>
+            <a href="{{ url_for('export_inventory') }}" class="btn btn-success">
+                <i class="fas fa-file-excel"></i> Export
+            </a>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="filters-section">
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Search by any field...">
+        </div>
+
+        <div class="filter-group">
+            <label for="statusFilter">Status:</label>
+            <select id="statusFilter">
+                <option value="">All</option>
+                {% for status in statuses %}
+                <option value="{{ status }}">{{ status }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label for="departmentFilter">Department:</label>
+            <select id="departmentFilter">
+                <option value="">All</option>
+                {% for dept in departments %}
+                {% if dept %}
+                <option value="{{ dept }}">{{ dept }}</option>
+                {% endif %}
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label for="locationFilter">Location:</label>
+            <select id="locationFilter">
+                <option value="">All</option>
+                {% for loc in locations %}
+                {% if loc %}
+                <option value="{{ loc }}">{{ loc }}</option>
+                {% endif %}
+                {% endfor %}
+            </select>
+        </div>
+
+        <button class="btn btn-secondary" onclick="clearFilters()">
+            <i class="fas fa-redo"></i> Clear
+        </button>
+    </div>
+
+    <div class="table-container">
+        {% if computers %}
+        <table class="table" id="inventoryTable">
+            <thead>
+                <tr>
+                    <th onclick="sortTable(0)">Asset Tag/ID <i class="fas fa-sort"></i></th>
+                    <th onclick="sortTable(1)">Brand <i class="fas fa-sort"></i></th>
+                    <th onclick="sortTable(2)">Model <i class="fas fa-sort"></i></th>
+                    <th onclick="sortTable(3)">Serial Number <i class="fas fa-sort"></i></th>
+                    <th onclick="sortTable(4)">Processor <i class="fas fa-sort"></i></th>
+                    <th onclick="sortTable(5)">RAM <i class="fas fa-sort"></i></th>
+                    <th onclick="sortTable(6)">Storage <i class="fas fa-sort"></i></th>
+                    <th onclick="sortTable(7)">OS <i class="fas fa-sort"></i></th>
+                    <th onclick="sortTable(8)">Assigned To <i class="fas fa-sort"></i></th>
+                    <th onclick="sortTable(9)">Department <i class="fas fa-sort"></i></th>
+                    <th onclick="sortTable(10)">Location <i class="fas fa-sort"></i></th>
+                    <th onclick="sortTable(11)">Status <i class="fas fa-sort"></i></th>
+                    {% if session.role == 'admin' %}
+                    <th>Actions</th>
+                    {% endif %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for computer in computers %}
+                <tr>
+                    <td><strong>{{ computer['Asset Tag/ID'] }}</strong></td>
+                    <td>{{ computer['Brand/Manufacturer'] }}</td>
+                    <td>{{ computer['Model'] }}</td>
+                    <td>{{ computer['Serial Number'] }}</td>
+                    <td>{{ computer['Processor'] }}</td>
+                    <td>{{ computer['RAM (GB)'] }} GB</td>
+                    <td>{{ computer['Storage (GB/TB)'] }}</td>
+                    <td>{{ computer['Operating System'] }}</td>
+                    <td>{{ computer['Assigned To'] }}</td>
+                    <td>{{ computer['Department'] }}</td>
+                    <td>{{ computer['Location'] }}</td>
+                    <td><span class="badge badge-{{ computer['Status']|lower|replace(' ', '-') }}">{{ computer['Status'] }}</span></td>
+                    {% if session.role == 'admin' %}
+                    <td class="actions">
+                        <a href="{{ url_for('edit_computer', asset_id=computer['Asset Tag/ID']) }}" class="btn-icon btn-edit" title="Edit">
+                            <i class="fas fa-edit"></i>
+                        </a>
+                        <a href="{{ url_for('delete_computer', asset_id=computer['Asset Tag/ID']) }}" 
+                           class="btn-icon btn-delete" 
+                           title="Delete"
+                           onclick="return confirm('Are you sure you want to delete this computer?')">
+                            <i class="fas fa-trash"></i>
+                        </a>
+                    </td>
+                    {% endif %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="empty-state">
+            <i class="fas fa-inbox"></i>
+            <h3>No Computers Found</h3>
+            <p>Start by adding your first computer to the inventory.</p>
+            {% if session.role == 'admin' %}
+            <a href="{{ url_for('add_computer') }}" class="btn btn-primary">
+                <i class="fas fa-plus"></i> Add Computer
+            </a>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Search functionality
+document.getElementById('searchInput').addEventListener('keyup', function() {
+    filterTable();
+});
+
+document.getElementById('statusFilter').addEventListener('change', function() {
+    filterTable();
+});
+
+document.getElementById('departmentFilter').addEventListener('change', function() {
+    filterTable();
+});
+
+document.getElementById('locationFilter').addEventListener('change', function() {
+    filterTable();
+});
+
+function filterTable() {
+    const searchValue = document.getElementById('searchInput').value.toLowerCase();
+    const statusValue = document.getElementById('statusFilter').value.toLowerCase();
+    const departmentValue = document.getElementById('departmentFilter').value.toLowerCase();
+    const locationValue = document.getElementById('locationFilter').value.toLowerCase();
+    
+    const table = document.getElementById('inventoryTable');
+    const rows = table.getElementsByTagName('tr');
+    
+    for (let i = 1; i < rows.length; i++) {
+        const row = rows[i];
+        const cells = row.getElementsByTagName('td');
+        let showRow = true;
+        
+        // Search filter
+        if (searchValue) {
+            let found = false;
+            for (let j = 0; j < cells.length; j++) {
+                if (cells[j].textContent.toLowerCase().includes(searchValue)) {
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) showRow = false;
+        }
+        
+        // Status filter
+        if (statusValue && showRow) {
+            const status = cells[11].textContent.toLowerCase();
+            if (!status.includes(statusValue)) showRow = false;
+        }
+        
+        // Department filter
+        if (departmentValue && showRow) {
+            const department = cells[9].textContent.toLowerCase();
+            if (department !== departmentValue) showRow = false;
+        }
+        
+        // Location filter
+        if (locationValue && showRow) {
+            const location = cells[10].textContent.toLowerCase();
+            if (location !== locationValue) showRow = false;
+        }
+        
+        row.style.display = showRow ? '' : 'none';
+    }
+}
+
+function clearFilters() {
+    document.getElementById('searchInput').value = '';
+    document.getElementById('statusFilter').value = '';
+    document.getElementById('departmentFilter').value = '';
+    document.getElementById('locationFilter').value = '';
+    filterTable();
+}
+
+// Sort table
+let sortDirection = {};
+function sortTable(columnIndex) {
+    const table = document.getElementById('inventoryTable');
+    const tbody = table.querySelector('tbody');
+    const rows = Array.from(tbody.querySelectorAll('tr'));
+    
+    const direction = sortDirection[columnIndex] === 'asc' ? 'desc' : 'asc';
+    sortDirection[columnIndex] = direction;
+    
+    rows.sort((a, b) => {
+        const aValue = a.cells[columnIndex].textContent.trim();
+        const bValue = b.cells[columnIndex].textContent.trim();
+        
+        if (direction === 'asc') {
+            return aValue.localeCompare(bValue, undefined, { numeric: true });
+        } else {
+            return bValue.localeCompare(aValue, undefined, { numeric: true });
+        }
+    });
+    
+    rows.forEach(row => tbody.appendChild(row));
+}
+</script>
+{% endblock %}
+
+

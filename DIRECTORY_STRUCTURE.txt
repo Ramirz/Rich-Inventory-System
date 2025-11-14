@@ -1,0 +1,271 @@
+╔═══════════════════════════════════════════════════════════════╗
+║          IT INVENTORY SYSTEM - DIRECTORY STRUCTURE           ║
+╚═══════════════════════════════════════════════════════════════╝
+
+IT Inventory System/
+│
+├── 📄 app.py                          Main Flask application
+│                                       - Routes and business logic
+│                                       - Authentication system
+│                                       - Database operations
+│                                       - 600+ lines of Python code
+│
+├── 📋 requirements.txt                Python dependencies
+│                                       - Flask 3.0.0
+│                                       - pandas 2.1.4
+│                                       - openpyxl 3.1.2
+│                                       - Werkzeug 3.0.1
+│
+├── 📊 inventory.xlsx                  Computer inventory database
+│                                       (Auto-created on first run)
+│                                       Contains all computer records
+│
+├── 👥 users.xlsx                      User accounts database
+│                                       (Auto-created with default admin)
+│                                       Stores login credentials
+│
+├── 🔧 replacement_parts.xlsx          Replacement parts database
+│                                       (Auto-created on first run)
+│                                       Service records and repairs
+│
+├── 📁 templates/                      HTML Templates (Jinja2)
+│   │
+│   ├── base.html                      Base template with navigation
+│   │                                   - Header and navbar
+│   │                                   - Flash messages
+│   │                                   - Footer
+│   │                                   - Common layout
+│   │
+│   ├── login.html                     Login page
+│   │                                   - Authentication form
+│   │                                   - Standalone layout
+│   │
+│   ├── dashboard.html                 Main dashboard
+│   │                                   - Statistics cards
+│   │                                   - Warranty alerts
+│   │                                   - Recent additions
+│   │                                   - Quick actions
+│   │
+│   ├── inventory.html                 Computer inventory list
+│   │                                   - Searchable table
+│   │                                   - Filters (status, dept, location)
+│   │                                   - Sortable columns
+│   │                                   - Action buttons
+│   │
+│   ├── add_computer.html              Add new computer form
+│   │                                   - All computer fields
+│   │                                   - Datalist suggestions
+│   │                                   - Client-side validation
+│   │
+│   ├── edit_computer.html             Edit computer form
+│   │                                   - Pre-filled with data
+│   │                                   - Locked Asset Tag
+│   │                                   - Update functionality
+│   │
+│   ├── replacement_parts.html         Replacement parts list
+│   │                                   - Service records table
+│   │                                   - Search functionality
+│   │                                   - Role-based actions
+│   │
+│   ├── add_replacement_part.html      Add service record form
+│   │                                   - Part details
+│   │                                   - Troubleshooting notes
+│   │                                   - Date tracking
+│   │
+│   ├── edit_replacement_part.html     Edit service record form
+│   │                                   - Modify existing records
+│   │                                   - Update workflow
+│   │
+│   ├── register.html                  Create user account form
+│   │                                   - User details
+│   │                                   - Role selection
+│   │                                   - Password validation
+│   │
+│   └── manage_users.html              User management page
+│                                       - User list
+│                                       - Delete users
+│                                       - Role indicators
+│
+├── 📁 static/                         Static files (CSS, JS)
+│   │
+│   ├── 📁 css/
+│   │   └── style.css                  Main stylesheet
+│   │                                   - 1,100+ lines of CSS
+│   │                                   - Responsive design
+│   │                                   - Professional theme
+│   │                                   - Blue/gray color scheme
+│   │                                   - Print styles
+│   │
+│   └── 📁 js/
+│       └── script.js                  JavaScript functionality
+│                                       - Auto-hide flash messages
+│                                       - Form validation
+│                                       - Search/filter helpers
+│                                       - Utility functions
+│                                       - 300+ lines of code
+│
+├── 📖 README.md                       Main documentation
+│                                       - Feature overview
+│                                       - Installation guide
+│                                       - Configuration
+│                                       - Troubleshooting
+│
+├── 📘 USER_GUIDE.md                   Detailed user manual
+│                                       - Step-by-step instructions
+│                                       - Best practices
+│                                       - Workflows
+│                                       - FAQs
+│
+├── 📝 QUICK_START_GUIDE.txt           Quick reference
+│                                       - Fast setup
+│                                       - Common tasks
+│                                       - Troubleshooting
+│
+├── 📜 CHANGELOG.md                    Version history
+│                                       - Release notes
+│                                       - Feature list
+│                                       - Future plans
+│
+├── 📋 DIRECTORY_STRUCTURE.txt         This file!
+│                                       - Project layout
+│                                       - File descriptions
+│
+├── 🚀 start_app.bat                   Windows startup script
+│                                       - Easy application launch
+│                                       - Shows credentials
+│
+├── 💿 install.bat                     Windows installation script
+│                                       - Automatic setup
+│                                       - Dependency installation
+│
+└── 🚫 .gitignore                      Git ignore file
+                                        - Excludes databases
+                                        - Python cache files
+                                        - IDE files
+
+────────────────────────────────────────────────────────────────
+
+📦 AUTO-GENERATED FILES (Created on first run)
+────────────────────────────────────────────────────────────────
+
+inventory.xlsx                          Computer inventory database
+users.xlsx                              User accounts (with default admin)
+replacement_parts.xlsx                  Service records database
+
+────────────────────────────────────────────────────────────────
+
+💾 BACKUP FILES (Created when you click Backup)
+────────────────────────────────────────────────────────────────
+
+backup_inventory_YYYYMMDD_HHMMSS.xlsx
+backup_users_YYYYMMDD_HHMMSS.xlsx
+backup_replacement_parts_YYYYMMDD_HHMMSS.xlsx
+
+────────────────────────────────────────────────────────────────
+
+📥 EXPORTED FILES (Created when you export data)
+────────────────────────────────────────────────────────────────
+
+inventory_export_YYYYMMDD_HHMMSS.xlsx
+replacement_parts_export_YYYYMMDD_HHMMSS.xlsx
+
+────────────────────────────────────────────────────────────────
+
+📊 FILE STATISTICS
+────────────────────────────────────────────────────────────────
+
+Python Files:           1 file    (600+ lines)
+HTML Templates:         11 files  (2,500+ lines)
+CSS Files:              1 file    (1,100+ lines)
+JavaScript Files:       1 file    (300+ lines)
+Documentation:          5 files   (3,000+ lines)
+Scripts:                2 files
+Configuration:          2 files
+
+Total Project Size:     ~8,000 lines of code and documentation
+
+────────────────────────────────────────────────────────────────
+
+🎯 KEY FILES TO KNOW
+────────────────────────────────────────────────────────────────
+
+START HERE:
+  ↓
+install.bat                → Run first to install dependencies
+  ↓
+start_app.bat             → Run to start the application
+  ↓
+Open browser              → Go to http://localhost:5000
+  ↓
+Login with admin/admin123 → Begin using the system
+
+NEED HELP?
+  ↓
+QUICK_START_GUIDE.txt     → Fast basics
+  ↓
+USER_GUIDE.md             → Detailed instructions
+  ↓
+README.md                 → Technical documentation
+
+────────────────────────────────────────────────────────────────
+
+🔧 TECHNOLOGY BREAKDOWN
+────────────────────────────────────────────────────────────────
+
+Backend:
+  └─ Flask (Python web framework)
+      ├─ Routing and URL handling
+      ├─ Template rendering (Jinja2)
+      ├─ Session management
+      └─ Authentication & authorization
+
+Database:
+  └─ Excel files via pandas/openpyxl
+      ├─ inventory.xlsx (computers)
+      ├─ users.xlsx (accounts)
+      └─ replacement_parts.xlsx (services)
+
+Frontend:
+  ├─ HTML5 (semantic markup)
+  ├─ CSS3 (custom styling, no frameworks)
+  └─ JavaScript (vanilla, no jQuery)
+
+Security:
+  ├─ Werkzeug password hashing
+  ├─ Flask session management
+  ├─ Role-based access control
+  └─ Input validation
+
+────────────────────────────────────────────────────────────────
+
+📐 DESIGN PRINCIPLES
+────────────────────────────────────────────────────────────────
+
+✓ Clean and professional UI
+✓ Responsive design (mobile-friendly)
+✓ Role-based access control
+✓ Real-time search and filtering
+✓ Intuitive navigation
+✓ Comprehensive error handling
+✓ User-friendly messages
+✓ Print-friendly views
+✓ Excel-based storage (easy to backup)
+✓ Well-documented code
+
+────────────────────────────────────────────────────────────────
+
+🎨 COLOR SCHEME
+────────────────────────────────────────────────────────────────
+
+Primary:   #366092 (Professional Blue)
+Secondary: #6c757d (Gray)
+Success:   #28a745 (Green)
+Danger:    #dc3545 (Red)
+Warning:   #ffc107 (Yellow)
+Info:      #17a2b8 (Cyan)
+
+────────────────────────────────────────────────────────────────
+
+For more information, see README.md and USER_GUIDE.md
+
+

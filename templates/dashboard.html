@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - IT Inventory System{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="page-header">
+        <h1><i class="fas fa-dashboard"></i> Dashboard</h1>
+        <p>Welcome, {{ session.full_name }}! Here's your inventory overview.</p>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card stat-total">
+            <div class="stat-icon">
+                <i class="fas fa-laptop"></i>
+            </div>
+            <div class="stat-details">
+                <h3>{{ stats.total }}</h3>
+                <p>Total Computers</p>
+            </div>
+        </div>
+
+        <div class="stat-card stat-active">
+            <div class="stat-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="stat-details">
+                <h3>{{ stats.active }}</h3>
+                <p>Active</p>
+            </div>
+        </div>
+
+        <div class="stat-card stat-repair">
+            <div class="stat-icon">
+                <i class="fas fa-wrench"></i>
+            </div>
+            <div class="stat-details">
+                <h3>{{ stats.repair }}</h3>
+                <p>In Repair</p>
+            </div>
+        </div>
+
+        <div class="stat-card stat-available">
+            <div class="stat-icon">
+                <i class="fas fa-box"></i>
+            </div>
+            <div class="stat-details">
+                <h3>{{ stats.available }}</h3>
+                <p>Available</p>
+            </div>
+        </div>
+
+        <div class="stat-card stat-retired">
+            <div class="stat-icon">
+                <i class="fas fa-archive"></i>
+            </div>
+            <div class="stat-details">
+                <h3>{{ stats.retired }}</h3>
+                <p>Retired</p>
+            </div>
+        </div>
+    </div>
+
+    {% if expiring %}
+    <div class="alert alert-warning warranty-alert">
+        <h3><i class="fas fa-exclamation-triangle"></i> Warranty Expiration Alert</h3>
+        <p>The following computers have warranties expiring within 30 days:</p>
+        <ul>
+            {% for item in expiring %}
+            <li><strong>{{ item.asset_id }}</strong> - {{ item.model }} (expires in {{ item.days }} days)</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <div class="dashboard-grid">
+        <div class="dashboard-card">
+            <div class="card-header">
+                <h2><i class="fas fa-clock"></i> Recent Additions</h2>
+            </div>
+            <div class="card-body">
+                {% if stats.recent %}
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Asset Tag</th>
+                            <th>Model</th>
+                            <th>Assigned To</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for computer in stats.recent %}
+                        <tr>
+                            <td>{{ computer['Asset Tag/ID'] }}</td>
+                            <td>{{ computer['Model'] }}</td>
+                            <td>{{ computer['Assigned To'] }}</td>
+                            <td><span class="badge badge-{{ computer['Status']|lower|replace(' ', '-') }}">{{ computer['Status'] }}</span></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <p class="text-muted">No computers in inventory yet.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="dashboard-card">
+            <div class="card-header">
+                <h2><i class="fas fa-chart-pie"></i> Quick Actions</h2>
+            </div>
+            <div class="card-body">
+                <div class="quick-actions">
+                    {% if session.role == 'admin' %}
+                    <a href="{{ url_for('add_computer') }}" class="action-btn">
+                        <i class="fas fa-plus-circle"></i>
+                        <span>Add Computer</span>
+                    </a>
+                    <a href="{{ url_for('add_replacement_part') }}" class="action-btn">
+                        <i class="fas fa-tools"></i>
+                        <span>Add Replacement Part</span>
+                    </a>
+                    <a href="{{ url_for('register') }}" class="action-btn">
+                        <i class="fas fa-user-plus"></i>
+                        <span>Create User</span>
+                    </a>
+                    {% endif %}
+                    <a href="{{ url_for('inventory') }}" class="action-btn">
+                        <i class="fas fa-list"></i>
+                        <span>View All Computers</span>
+                    </a>
+                    <a href="{{ url_for('replacement_parts') }}" class="action-btn">
+                        <i class="fas fa-clipboard-list"></i>
+                        <span>View Parts Records</span>
+                    </a>
+                    <a href="{{ url_for('export_inventory') }}" class="action-btn">
+                        <i class="fas fa-file-excel"></i>
+                        <span>Export Inventory</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
